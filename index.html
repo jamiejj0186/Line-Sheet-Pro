@@ -15,8 +15,8 @@
 <meta property="og:description" content="Upload your products, set wholesale terms, and export a clean, Faire-grade PDF. Free plan, no credit card.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getlinesheetpro.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236E7A5F'/%3E%3Cg stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M9 10h14M9 16h14M9 22h8'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/sheet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236E7A5F'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 6h7.6L23 11.4V26H10z'/%3E%3Cpath d='M17.4 6v5.4H23'/%3E%3Cpath d='M13 16h7M13 20h7'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/sheet.css?v=4">
 <style>
 :root{
   --bg:#F6F2E6;
@@ -39,6 +39,8 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+section[id]{scroll-margin-top:84px}
+@media (max-width:900px){section[id]{scroll-margin-top:70px}}
 h1,h2,h3,p,ul{margin:0}
 ul{padding:0;list-style:none}
 a{color:inherit}
@@ -120,6 +122,13 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .sample-frame{background:linear-gradient(160deg,#E7E0CC,#D8D0B8);border-radius:22px;padding:16px;box-shadow:0 30px 60px -34px rgba(52,48,30,.5)}
 .sample-cap{margin-top:12px;text-align:center;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
 
+.sample-tpl{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface);margin-bottom:16px;box-shadow:0 1px 2px rgba(60,55,35,.05)}
+.sample-tpl button{height:34px;padding:0 13px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .16s ease,color .16s ease}
+.sample-tpl button:hover{color:var(--ink)}
+.sample-tpl button[aria-pressed="true"]{background:var(--ink);color:#FFFCF5;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.sample-tpl i{font-style:normal;font-size:8px;font-weight:800;letter-spacing:.12em;color:#A9A594}
+.sample-tpl button[aria-pressed="true"] i{color:rgba(255,255,255,.55)}
+@media (max-width:520px){.sample-tpl{width:100%;justify-content:space-between}.sample-tpl button{padding:0 9px;font-size:11.5px}}
 /* ── pricing ─────────────────────────────────────────── */
 .pricing{padding:64px 0}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:840px}
@@ -192,7 +201,7 @@ details.q .a{margin-top:10px;font-size:14.2px;line-height:1.7;color:var(--ink-2)
   <div class="nav-in">
     <a class="logo" href="index.html">
       <span class="mk" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 7h12M6 12h12M6 17h7"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7 3.8h7.2L19 8.6v11.6H7z"/><path d="M14.2 3.8v4.8H19"/><path d="M9.8 12.4h6.2M9.8 15.6h6.2"/></svg>
       </span>
       LineSheetPro
     </a>
@@ -279,9 +288,14 @@ details.q .a{margin-top:10px;font-size:14.2px;line-height:1.7;color:var(--ink-2)
   <section class="sample" id="sample">
     <div class="wrap sample-in">
       <div class="sample-copy">
+        <div class="sample-tpl" role="group" aria-label="Preview a template">
+          <button data-tpl="editorial" aria-pressed="true">Editorial</button>
+          <button data-tpl="minimalist" aria-pressed="false">Minimalist <i>PRO</i></button>
+          <button data-tpl="boutique" aria-pressed="false">Boutique <i>PRO</i></button>
+        </div>
         <p class="eyebrow">Live sample preview</p>
         <h2>This is what your buyers receive.</h2>
-        <p>A real sheet, rendered by the same builder you'll use — Oluni Home's catalog, four products, one Letter page.</p>
+        <p>A real sheet, rendered by the same builder you'll use — Oluni Home's catalog, four products, one Letter page. Switch the design right here.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Brand lockup and tagline up top</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Minimums, lead time and payment terms</li>
@@ -294,7 +308,7 @@ details.q .a{margin-top:10px;font-size:14.2px;line-height:1.7;color:var(--ink-2)
         <div class="sample-frame">
           <div class="page-slot" data-paper="sample"></div>
         </div>
-        <p class="sample-cap">Sample sheet · 4 products · US Letter, 1 page</p>
+        <p class="sample-cap" id="sampleCap">Sample sheet · Editorial · 4 products · US Letter, 1 page</p>
       </div>
     </div>
   </section>
@@ -316,7 +330,9 @@ details.q .a{margin-top:10px;font-size:14.2px;line-height:1.7;color:var(--ink-2)
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Up to 3 products</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Standard PDF export</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Small “Made with LineSheetPro” footer</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Editorial template</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Saves in your own browser</li>
+            <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Minimalist &amp; Boutique templates</li>
             <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Your logo &amp; accent colour</li>
           </ul>
           <a class="btn btn-ghost" href="app.html">Start free</a>
@@ -329,6 +345,8 @@ details.q .a{margin-top:10px;font-size:14.2px;line-height:1.7;color:var(--ink-2)
           <p class="lead">For brands selling to shops every week — your branding, your pages, no footer.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Unlimited products</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>3 Designer Templates (Editorial, Minimalist, Boutique)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>1-Click Buyer Pitch Email</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Watermark removed</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Custom brand accent &amp; logo</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>1-page compact print mode (6 per page)</li>
@@ -363,7 +381,7 @@ details.q .a{margin-top:10px;font-size:14.2px;line-height:1.7;color:var(--ink-2)
         </details>
         <details class="q">
           <summary>What do I get with Pro that Free doesn't have?</summary>
-          <div class="a">Unlimited products instead of 3, no “Made with LineSheetPro” footer on your PDF, your own logo and accent colour, and compact print mode that fits six products on a page. Pro is $9 a month and you can cancel anytime.</div>
+          <div class="a">Unlimited products instead of 3, no “Made with LineSheetPro” footer on your PDF, all three designer templates (Editorial, Minimalist, Boutique), the one-click buyer pitch email, your own logo and accent colour, and compact print mode that fits six products on a page. Pro is $9 a month and you can cancel anytime.</div>
         </details>
       </div>
     </div>
@@ -383,7 +401,7 @@ details.q .a{margin-top:10px;font-size:14.2px;line-height:1.7;color:var(--ink-2)
   <div class="wrap foot-in">
     <a class="logo" href="index.html">
       <span class="mk" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 7h12M6 12h12M6 17h7"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7 3.8h7.2L19 8.6v11.6H7z"/><path d="M14.2 3.8v4.8H19"/><path d="M9.8 12.4h6.2M9.8 15.6h6.2"/></svg>
       </span>
       LineSheetPro
     </a>
@@ -399,9 +417,9 @@ details.q .a{margin-top:10px;font-size:14.2px;line-height:1.7;color:var(--ink-2)
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/photos.js?v=2"></script>
-<script src="assets/sample.js?v=2"></script>
-<script src="assets/sheet.js?v=2"></script>
+<script src="assets/photos.js?v=4"></script>
+<script src="assets/sample.js?v=4"></script>
+<script src="assets/sheet.js?v=4"></script>
 <script>
 (function () {
   "use strict";
@@ -417,19 +435,37 @@ details.q .a{margin-top:10px;font-size:14.2px;line-height:1.7;color:var(--ink-2)
   function esc(s) { return LSP.esc(s); }
 
   /* Render the live sample sheet from the shared sample data. */
+  var currentTpl = "editorial";
+
   function paintSample() {
     var html = LSP.renderPage({
       brand: LSP_SAMPLE.brand,
       terms: LSP_SAMPLE.terms,
       fob: LSP_SAMPLE.fob,
       products: LSP_SAMPLE.products.slice(0, LSP.perPage(false)),
+      template: currentTpl,
       watermark: false,
       dateLabel: LSP.dateLabel(new Date())
     });
     document.querySelectorAll("[data-paper]").forEach(function (slot) {
       slot.innerHTML = '<div class="page-wrap">' + html + '</div>';
     });
+    var cap = document.getElementById("sampleCap");
+    if (cap) cap.textContent = "Sample sheet · " + LSP.templateName(currentTpl) + " · 4 products · US Letter, 1 page";
   }
+
+  function setSampleTemplate(id) {
+    if (!LSP.templateExists(id) || id === currentTpl) return;
+    currentTpl = id;
+    document.querySelectorAll(".sample-tpl button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.tpl === id));
+    });
+    paintSample();
+  }
+
+  document.querySelectorAll(".sample-tpl button").forEach(function (b) {
+    b.addEventListener("click", function () { setSampleTemplate(b.dataset.tpl); });
+  });
 
   function fit() {
     document.querySelectorAll("[data-paper]").forEach(function (slot) {

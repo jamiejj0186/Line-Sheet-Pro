@@ -1,6 +1,8 @@
 /* LineSheetPro — line sheet renderer.
    Turns brand + terms + products into US Letter pages of HTML that print exactly
    as they look on screen: 4 products per page (6 in compact mode).
+   Three designer templates (editorial / minimalist / boutique) share the markup
+   and are switched with a class on .paper.
    Used by both the landing page sample and the builder app. */
 
 window.LSP = (function () {
@@ -8,6 +10,23 @@ window.LSP = (function () {
 
   var PER_PAGE = 4;
   var PER_PAGE_COMPACT = 6;
+
+  /* Template catalogue — the order shown in the pickers and landing switch. */
+  var TEMPLATES = [
+    { id: "editorial",  name: "Editorial",  plan: "free", blurb: "Warm serif · olive boutique" },
+    { id: "minimalist", name: "Minimalist", plan: "pro",  blurb: "Swiss grid · pure white" },
+    { id: "boutique",   name: "Boutique",   plan: "pro",  blurb: "Cream frame · colour band" }
+  ];
+
+  function templateName(id) {
+    for (var i = 0; i < TEMPLATES.length; i++) if (TEMPLATES[i].id === id) return TEMPLATES[i].name;
+    return TEMPLATES[0].name;
+  }
+
+  function templateExists(id) {
+    for (var i = 0; i < TEMPLATES.length; i++) if (TEMPLATES[i].id === id) return true;
+    return false;
+  }
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -102,6 +121,7 @@ window.LSP = (function () {
     var terms = o.terms || {};
     var items = o.products || [];
     var compact = !!o.compact;
+    var tpl = templateExists(o.template) ? o.template : "editorial";
     var pageTotal = o.pageTotal || 1;
     var pageIndex = o.pageIndex || 0;
     var startNo = pageIndex * perPage(compact);
@@ -149,7 +169,7 @@ window.LSP = (function () {
       : "";
 
     return '' +
-      '<section class="paper' + (compact ? " is-compact" : "") + '" style="--accent:' + esc(brand.accent || "#6E7A5F") + '" aria-label="Wholesale line sheet page ' + (pageIndex + 1) + '">' +
+      '<section class="paper tpl-' + tpl + (compact ? " is-compact" : "") + '" style="--accent:' + esc(brand.accent || "#6E7A5F") + '" data-template="' + tpl + '" aria-label="Wholesale line sheet page ' + (pageIndex + 1) + '">' +
         '<header class="p-head">' + brandBlock + metaBlock + '</header>' +
         (termCells ? '<div class="p-terms">' + termCells + '</div>' : '<div style="height:20px"></div>') +
         '<div class="p-grid">' + grid + '</div>' +
@@ -174,6 +194,7 @@ window.LSP = (function () {
   return {
     esc: esc, num: num, money: money, marginPct: marginPct, marginUsd: marginUsd,
     caseUnits: caseUnits, caseTotal: caseTotal, dateLabel: dateLabel,
-    perPage: perPage, cardHTML: cardHTML, renderPage: renderPage, renderPages: renderPages
+    perPage: perPage, cardHTML: cardHTML, renderPage: renderPage, renderPages: renderPages,
+    TEMPLATES: TEMPLATES, templateName: templateName, templateExists: templateExists
   };
 })();

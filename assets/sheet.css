@@ -1,7 +1,14 @@
 /* LineSheetPro — the printed line sheet.
+
    One .paper element is exactly one US Letter page, laid out at 96 px = 1 inch
    (816 × 1056 px). On screen the page is scaled down with a transform, so what
-   you see is what prints. Shared by index.html (sample) and app.html (builder). */
+   you see is what prints.
+
+   Three designer templates share this markup and are switched with a class:
+     .tpl-editorial   warm serif + olive boutique   (Free)
+     .tpl-minimalist  Swiss grid, pure white        (Pro)
+     .tpl-boutique    cream frame + colour band     (Pro)
+   Shared by index.html (sample) and app.html (builder). */
 
 .paper{
   --ink:#23241C;
@@ -9,6 +16,8 @@
   --hair:#DCD5C2;
   --accent:#6E7A5F;
   --pbg:#FCFAF4;
+  --serif:Georgia,"Times New Roman",Times,serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
   width:816px;
   height:1056px;
   box-sizing:border-box;
@@ -18,7 +27,8 @@
   display:flex;
   flex-direction:column;
   overflow:hidden;
-  font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  position:relative;
+  font-family:var(--sans);
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
   font-kerning:normal;
@@ -29,26 +39,26 @@
 
 /* ── header ───────────────────────────────────────────── */
 .p-head{
-  display:flex;justify-content:space-between;align-items:flex-start;gap:28px;
-  padding-bottom:10px;border-bottom:1.5px solid var(--ink);flex:none;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:26px;
+  padding-bottom:12px;border-bottom:1.5px solid var(--ink);flex:none;
 }
 .p-brand{display:flex;align-items:center;gap:13px;min-width:0}
-.p-logo{width:42px;height:42px;object-fit:contain;flex:none;border-radius:2px}
+.p-logo{width:42px;height:42px;object-fit:contain;flex:none}
 .p-name{
-  font-family:Georgia,"Times New Roman",serif;font-weight:400;
-  font-size:27px;line-height:1.05;letter-spacing:.01em;margin:0;
+  font-family:var(--serif);font-weight:400;
+  font-size:28px;line-height:1.02;letter-spacing:.005em;margin:0;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .p-tag{
   font-size:10.5px;line-height:1.4;color:var(--ink-soft);
-  margin:3px 0 0;max-width:330px;
+  margin:4px 0 0;max-width:330px;
 }
 .p-meta{text-align:right;flex:none;padding-top:2px}
 .p-kicker{
-  font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
   color:var(--accent);
 }
-.p-contact{font-size:10px;color:var(--ink-soft);margin-top:3px;letter-spacing:.01em}
+.p-contact{font-size:9.5px;color:var(--ink-soft);margin-top:3px;letter-spacing:.01em}
 
 /* ── terms strip ──────────────────────────────────────── */
 .p-terms{
@@ -59,20 +69,20 @@
 .p-term{padding-left:14px;border-left:1px solid var(--hair);min-width:0}
 .p-term:first-child{padding-left:0;border-left:0}
 .p-term .k{
-  display:block;font-size:8.5px;font-weight:700;letter-spacing:.17em;
+  display:block;font-size:8px;font-weight:700;letter-spacing:.17em;
   text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px;
 }
-.p-term b{display:block;font-size:12px;font-weight:600;line-height:1.25;letter-spacing:-.005em}
+.p-term b{display:block;font-size:11.5px;font-weight:600;line-height:1.25;letter-spacing:-.005em}
 
 /* ── product grid ─────────────────────────────────────── */
 .p-grid{
   flex:1 1 auto;min-height:0;
-  display:grid;grid-template-columns:1fr 1fr;gap:16px 26px;
-  align-content:space-between;
+  display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;
+  align-content:start;
 }
 .p-card{display:flex;flex-direction:column;min-width:0;break-inside:avoid;page-break-inside:avoid}
 .p-media{
-  position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;
+  position:relative;width:100%;height:252px;overflow:hidden;
   background:#F1ECD9;border:1px solid var(--hair);
 }
 .p-media img{width:100%;height:100%;object-fit:cover;display:block}
@@ -89,11 +99,12 @@
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .p-sub{
-  font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);
-  margin-top:4px;font-variant-numeric:tabular-nums;
+  font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);
+  margin-top:5px;font-variant-numeric:tabular-nums;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .p-note{
-  font-size:10.5px;line-height:1.45;color:var(--ink-soft);margin:6px 0 0;
+  font-size:10px;line-height:1.45;color:var(--ink-soft);margin:6px 0 0;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .p-prices{
@@ -102,14 +113,14 @@
 }
 .p-prices>div{min-width:0}
 .p-prices .k{
-  display:block;font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  display:block;font-size:7.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
   color:var(--ink-soft);margin-bottom:2px;
 }
 .p-prices b{
-  display:block;font-family:Georgia,"Times New Roman",serif;font-weight:400;
+  display:block;font-family:var(--serif);font-weight:400;
   font-size:16px;line-height:1.1;letter-spacing:.005em;font-variant-numeric:tabular-nums;
 }
-.p-prices b.unit{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11.5px;line-height:1.25;font-weight:600}
+.p-prices b.unit{font-family:var(--sans);font-size:11px;line-height:1.25;font-weight:600}
 
 .p-empty{
   grid-column:1/-1;display:grid;place-items:center;height:100%;
@@ -118,29 +129,153 @@
 
 /* ── footer ───────────────────────────────────────────── */
 .p-foot{
-  flex:none;margin-top:7px;padding-top:6px;border-top:1px solid var(--hair);
+  flex:none;margin-top:8px;padding-top:6px;border-top:1px solid var(--hair);
   display:flex;justify-content:space-between;align-items:flex-end;gap:18px;
-  font-size:9px;line-height:1.55;color:var(--ink-soft);
+  font-size:8.5px;line-height:1.55;color:var(--ink-soft);
 }
 .p-foot .r{text-align:right;white-space:nowrap}
-.p-foot .pg{letter-spacing:.08em;text-transform:uppercase;font-size:8.5px}
+.p-foot .pg{letter-spacing:.08em;text-transform:uppercase;font-size:8px}
 
 /* Free-plan watermark — the one visible difference between Free and Pro exports. */
 .p-mark{
   flex:none;margin-top:5px;padding-top:4px;border-top:1px dashed var(--hair);
   display:flex;align-items:center;justify-content:center;gap:5px;
-  font-size:8.5px;letter-spacing:.04em;color:#9C9A8A;text-align:center;
+  font-size:8px;letter-spacing:.04em;color:#9C9A8A;text-align:center;
 }
 .p-mark b{font-weight:600;color:#7E7D6E}
 
+/* ══════════════════════════════════════════════════════════
+   TEMPLATE 1 · EDITORIAL — warm serif, olive boutique (Free)
+   ══════════════════════════════════════════════════════════ */
+.paper.tpl-editorial{--ink:#23241C;--ink-soft:#6B6A5B;--hair:#DCD5C2;--pbg:#FCFAF4}
+.tpl-editorial .p-head{border-bottom-color:var(--ink)}
+.tpl-editorial .p-kicker{color:var(--accent)}
+.tpl-editorial .p-name{font-family:var(--serif)}
+
+/* ══════════════════════════════════════════════════════════
+   TEMPLATE 2 · MINIMALIST — Swiss grid, pure white (Pro)
+   ══════════════════════════════════════════════════════════ */
+.paper.tpl-minimalist{
+  --ink:#12120F;--ink-soft:#6E6E66;--hair:#DEDEDA;--pbg:#FFFFFF;
+  padding:46px 50px 34px;
+  font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+}
+.tpl-minimalist .p-head{
+  border-bottom:2px solid #111;padding-bottom:13px;align-items:flex-end;
+}
+.tpl-minimalist .p-brand{gap:12px}
+.tpl-minimalist .p-logo{width:32px;height:32px;filter:grayscale(1);opacity:.9}
+.tpl-minimalist .p-name{
+  font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  font-size:20px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.tpl-minimalist .p-tag{font-size:9.5px;letter-spacing:.02em;margin-top:5px;max-width:300px}
+.tpl-minimalist .p-kicker{color:#111;font-size:8px;letter-spacing:.3em}
+.tpl-minimalist .p-contact{font-size:9px;letter-spacing:.02em}
+.tpl-minimalist .p-meta{padding-top:0}
+.tpl-minimalist .p-terms{
+  border-top:1px solid #111;border-bottom:1px solid #111;
+  padding:10px 0;margin:14px 0 12px;
+}
+.tpl-minimalist .p-term{border-left:1px solid var(--hair);padding-left:12px}
+.tpl-minimalist .p-term .k{font-size:7px;letter-spacing:.22em;margin-bottom:5px}
+.tpl-minimalist .p-term b{font-size:10.5px;letter-spacing:0}
+.tpl-minimalist .p-grid{gap:26px 24px}
+.tpl-minimalist .p-media{height:254px;border:0;background:#F1F1ED}
+.tpl-minimalist .p-media img{filter:saturate(1.02)}
+.tpl-minimalist .p-no{
+  background:#fff;border:0;top:auto;bottom:0;left:0;padding:2px 6px;
+  font-size:9px;font-weight:700;letter-spacing:.14em;color:#111;
+}
+.tpl-minimalist .p-no::before{content:""}
+.tpl-minimalist .p-body{padding-top:9px}
+.tpl-minimalist .p-title{font-size:13px;font-weight:600;letter-spacing:0;line-height:1.25}
+.tpl-minimalist .p-sub{font-size:8px;letter-spacing:.14em;margin-top:5px}
+.tpl-minimalist .p-note{font-size:9.5px;line-height:1.5;margin-top:6px}
+.tpl-minimalist .p-prices{border-top:1px solid #111;margin-top:9px;padding-top:7px}
+.tpl-minimalist .p-prices .k{font-size:6.5px;letter-spacing:.2em}
+.tpl-minimalist .p-prices b{font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:0}
+.tpl-minimalist .p-prices b.unit{font-size:10px;letter-spacing:.01em}
+.tpl-minimalist .p-foot{border-top:1px solid #111;font-size:8px;letter-spacing:.03em}
+
+/* ══════════════════════════════════════════════════════════
+   TEMPLATE 3 · BOUTIQUE — cream frame, colour band (Pro)
+   ══════════════════════════════════════════════════════════ */
+.paper.tpl-boutique{
+  --ink:#2B2620;--ink-soft:#7C7261;--hair:#E7DCC4;--pbg:#FFFDF8;
+  padding:0 0 30px;
+}
+.tpl-boutique .p-head{
+  background:var(--accent);color:#fff;border:0;
+  padding:32px 46px 24px;margin:0;align-items:center;
+}
+.tpl-boutique .p-brand{gap:15px}
+.tpl-boutique .p-logo{
+  width:46px;height:46px;padding:5px;background:#fff;border-radius:50%;
+  box-shadow:0 1px 3px rgba(0,0,0,.12);
+}
+.tpl-boutique .p-name{
+  font-family:var(--serif);font-size:33px;letter-spacing:.01em;color:#fff;line-height:1;
+}
+.tpl-boutique .p-tag{
+  font-size:10px;color:rgba(255,255,255,.82);margin-top:6px;max-width:300px;line-height:1.45;
+}
+.tpl-boutique .p-kicker{
+  color:rgba(255,255,255,.8);font-size:8.5px;letter-spacing:.26em;
+}
+.tpl-boutique .p-contact{color:rgba(255,255,255,.86);font-size:9px}
+.tpl-boutique .p-terms{
+  margin:16px 44px 0;padding:11px 18px;
+  background:#F8F1DF;border:1px solid #F0E5CC;border-radius:12px;
+}
+.tpl-boutique .p-term{border-left:1px solid #E5D8BB;padding-left:14px}
+.tpl-boutique .p-term .k{color:#8B7C5F;font-size:7.5px}
+.tpl-boutique .p-term b{font-size:11px}
+.tpl-boutique .p-grid{margin:14px 44px 0;gap:14px 18px}
+.tpl-boutique .p-card{
+  background:#FAF4E5;border:1px solid #F1E7CF;border-radius:12px;
+  padding:10px 10px 12px;
+}
+.tpl-boutique .p-media{height:222px;border:0;border-radius:7px;background:#EFE7D3}
+.tpl-boutique .p-no{
+  background:rgba(255,253,248,.92);border:0;border-radius:999px;
+  top:8px;left:8px;padding:1px 7px;font-size:8.5px;font-weight:700;letter-spacing:.08em;color:#8A7B5E;
+}
+.tpl-boutique .p-body{padding-top:9px}
+.tpl-boutique .p-title{font-family:var(--serif);font-size:14.5px;font-weight:400;letter-spacing:0;line-height:1.24}
+.tpl-boutique .p-sub{font-size:8px;letter-spacing:.1em;color:#93866C;margin-top:5px}
+.tpl-boutique .p-note{font-size:9.5px;line-height:1.45;margin-top:6px;color:#7C7261}
+.tpl-boutique .p-prices{border-top:1px solid #EADFC6;margin-top:8px;padding-top:7px}
+.tpl-boutique .p-prices .k{color:#93866C;font-size:7px}
+.tpl-boutique .p-prices b{font-family:var(--serif);font-size:15px}
+.tpl-boutique .p-prices b.unit{font-family:var(--sans);font-size:10px}
+.tpl-boutique .p-foot{margin:8px 44px 0;border-top:1px solid #EADFC6;font-size:8.5px;color:#8A806C}
+.tpl-boutique .p-mark{margin:5px 44px 0}
+.tpl-boutique .p-empty{border-color:#E5D8BB;color:#8A806C}
+
 /* ── compact (Pro): 3 across, 6 to a page ─────────────── */
-.paper.is-compact .p-grid{grid-template-columns:1fr 1fr 1fr;gap:24px 18px;align-content:space-evenly}
+.paper.is-compact .p-grid{grid-template-columns:1fr 1fr 1fr;gap:22px 18px;align-content:space-evenly}
 .paper.is-compact .p-card{min-height:0}
-.paper.is-compact .p-name{font-size:25px}
-.paper.is-compact .p-title{font-size:11.5px;-webkit-line-clamp:2}
-.paper.is-compact .p-note{font-size:9px;line-height:1.45;-webkit-line-clamp:2;margin-top:5px}
-.paper.is-compact .p-sub{font-size:8px}
-.paper.is-compact .p-prices b{font-size:13.5px}
-.paper.is-compact .p-prices b.unit{font-size:10px}
-.paper.is-compact .p-prices .k{font-size:7px;letter-spacing:.1em}
+.paper.is-compact .p-media{height:180px}
+.paper.is-compact .p-name{font-size:24px}
+.paper.is-compact .p-title{font-size:11px;-webkit-line-clamp:2}
+.paper.is-compact .p-note{font-size:8.5px;line-height:1.4;-webkit-line-clamp:2;margin-top:4px}
+.paper.is-compact .p-sub{font-size:7.5px;letter-spacing:.06em}
+.paper.is-compact .p-prices b{font-size:13px}
+.paper.is-compact .p-prices b.unit{font-size:9px}
+.paper.is-compact .p-prices .k{font-size:6.5px;letter-spacing:.1em}
 .paper.is-compact .p-body{padding-top:7px}
+.paper.is-compact .p-tag{display:none}
+.paper.is-compact .p-terms{padding:7px 0 8px;margin:9px 0 8px}
+.paper.is-compact .p-term b{font-size:10.5px}
+.paper.is-compact.tpl-boutique .p-head{padding:24px 40px 18px}
+.paper.is-compact.tpl-boutique .p-name{font-size:27px}
+.paper.is-compact.tpl-boutique .p-grid{margin:11px 36px 0;gap:12px 14px}
+.paper.is-compact.tpl-boutique .p-terms{margin:11px 36px 0;padding:8px 14px}
+.paper.is-compact.tpl-boutique .p-media{height:152px}
+.paper.is-compact.tpl-boutique .p-foot{margin:6px 36px 0}
+.paper.is-compact.tpl-boutique .p-mark{margin:4px 36px 0}
+.paper.is-compact.tpl-boutique .p-title{font-size:11.5px}
+.paper.is-compact.tpl-boutique .p-note{font-size:8px}
+.paper.is-compact.tpl-minimalist .p-media{height:180px}
+.paper.is-compact.tpl-minimalist .p-title{font-size:11px}
