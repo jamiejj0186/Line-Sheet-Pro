@@ -20,24 +20,24 @@ var LSP_SAMPLE = {
   fob: "FOB Los Angeles, CA",
   products: [
     {
-      id: "olh6",
-      name: "Coconut Dish Sponge — 6 Pack",
-      sku: "OLH-CLSP-6PK",
-      ws: "4.95",
-      msrp: "9.95",
-      moq: "8",
-      photo: (typeof LSP_IMG !== "undefined" ? LSP_IMG.six : ""),
-      note: "Plant-based cellulose with a coconut-husk scrub layer. Odor-free, non-scratch and individually wrapped."
+      id: "sdc-bot",
+      name: "Swedish Dishcloth Set — Botanical (3-Pack)",
+      sku: "OLH-SDC-BOT-3PK",
+      ws: "6.25",
+      msrp: "14.95",
+      moq: "6",
+      photo: (typeof LSP_IMG !== "undefined" ? LSP_IMG.botanical : ""),
+      note: "Three 20 × 18 cm cellulose cloths in a hand-drawn olive-branch print. Replaces up to 17 rolls of paper towel; machine washable."
     },
     {
-      id: "olh10",
-      name: "Coconut Dish Sponge — 10 Pack",
-      sku: "OLH-CLSP-10PK",
-      ws: "6.50",
-      msrp: "13.95",
-      moq: "8",
-      photo: (typeof LSP_IMG !== "undefined" ? LSP_IMG.ten : ""),
-      note: "The same sponge, ten to a retail-ready kraft box — the best value per sponge on the shelf."
+      id: "sdc-cit",
+      name: "Swedish Dishcloth — Citrus & Herbs (3-Pack)",
+      sku: "OLH-SDC-CIT-3PK",
+      ws: "6.25",
+      msrp: "14.95",
+      moq: "6",
+      photo: (typeof LSP_IMG !== "undefined" ? LSP_IMG.citrus : ""),
+      note: "The same cloth in lemon, herb and blossom prints, one of each to a pack. Sits next to the Botanical set on the shelf."
     },
     {
       id: "brush",
