@@ -1,0 +1,146 @@
+/* LineSheetPro — the printed line sheet.
+   One .paper element is exactly one US Letter page, laid out at 96 px = 1 inch
+   (816 × 1056 px). On screen the page is scaled down with a transform, so what
+   you see is what prints. Shared by index.html (sample) and app.html (builder). */
+
+.paper{
+  --ink:#23241C;
+  --ink-soft:#6B6A5B;
+  --hair:#DCD5C2;
+  --accent:#6E7A5F;
+  --pbg:#FCFAF4;
+  width:816px;
+  height:1056px;
+  box-sizing:border-box;
+  padding:45px 49px 34px;
+  background:var(--pbg);
+  color:var(--ink);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-kerning:normal;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.paper *{box-sizing:border-box}
+
+/* ── header ───────────────────────────────────────────── */
+.p-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:28px;
+  padding-bottom:10px;border-bottom:1.5px solid var(--ink);flex:none;
+}
+.p-brand{display:flex;align-items:center;gap:13px;min-width:0}
+.p-logo{width:42px;height:42px;object-fit:contain;flex:none;border-radius:2px}
+.p-name{
+  font-family:Georgia,"Times New Roman",serif;font-weight:400;
+  font-size:27px;line-height:1.05;letter-spacing:.01em;margin:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.p-tag{
+  font-size:10.5px;line-height:1.4;color:var(--ink-soft);
+  margin:3px 0 0;max-width:330px;
+}
+.p-meta{text-align:right;flex:none;padding-top:2px}
+.p-kicker{
+  font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);
+}
+.p-contact{font-size:10px;color:var(--ink-soft);margin-top:3px;letter-spacing:.01em}
+
+/* ── terms strip ──────────────────────────────────────── */
+.p-terms{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-bottom:1px solid var(--hair);
+  padding:9px 0 10px;margin:11px 0 9px;flex:none;
+}
+.p-term{padding-left:14px;border-left:1px solid var(--hair);min-width:0}
+.p-term:first-child{padding-left:0;border-left:0}
+.p-term .k{
+  display:block;font-size:8.5px;font-weight:700;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px;
+}
+.p-term b{display:block;font-size:12px;font-weight:600;line-height:1.25;letter-spacing:-.005em}
+
+/* ── product grid ─────────────────────────────────────── */
+.p-grid{
+  flex:1 1 auto;min-height:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:16px 26px;
+  align-content:space-between;
+}
+.p-card{display:flex;flex-direction:column;min-width:0;break-inside:avoid;page-break-inside:avoid}
+.p-media{
+  position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;
+  background:#F1ECD9;border:1px solid var(--hair);
+}
+.p-media img{width:100%;height:100%;object-fit:cover;display:block}
+.p-media .noimg{width:100%;height:100%;display:grid;place-items:center;color:#C3BCA4}
+.p-media .noimg svg{width:42px;height:42px}
+.p-no{
+  position:absolute;top:7px;left:7px;background:var(--pbg);border:1px solid var(--hair);
+  padding:1px 6px;font-size:9px;line-height:1.5;letter-spacing:.05em;
+  font-variant-numeric:tabular-nums;color:var(--ink-soft);
+}
+.p-body{padding-top:8px;display:flex;flex-direction:column;min-height:0}
+.p-title{
+  font-size:14px;font-weight:600;line-height:1.22;letter-spacing:-.012em;margin:0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.p-sub{
+  font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);
+  margin-top:4px;font-variant-numeric:tabular-nums;
+}
+.p-note{
+  font-size:10.5px;line-height:1.45;color:var(--ink-soft);margin:6px 0 0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.p-prices{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;
+  border-top:1px solid var(--hair);margin-top:8px;padding-top:6px;
+}
+.p-prices>div{min-width:0}
+.p-prices .k{
+  display:block;font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:2px;
+}
+.p-prices b{
+  display:block;font-family:Georgia,"Times New Roman",serif;font-weight:400;
+  font-size:16px;line-height:1.1;letter-spacing:.005em;font-variant-numeric:tabular-nums;
+}
+.p-prices b.unit{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11.5px;line-height:1.25;font-weight:600}
+
+.p-empty{
+  grid-column:1/-1;display:grid;place-items:center;height:100%;
+  border:1px dashed var(--hair);color:var(--ink-soft);font-size:12px;text-align:center;padding:30px;
+}
+
+/* ── footer ───────────────────────────────────────────── */
+.p-foot{
+  flex:none;margin-top:7px;padding-top:6px;border-top:1px solid var(--hair);
+  display:flex;justify-content:space-between;align-items:flex-end;gap:18px;
+  font-size:9px;line-height:1.55;color:var(--ink-soft);
+}
+.p-foot .r{text-align:right;white-space:nowrap}
+.p-foot .pg{letter-spacing:.08em;text-transform:uppercase;font-size:8.5px}
+
+/* Free-plan watermark — the one visible difference between Free and Pro exports. */
+.p-mark{
+  flex:none;margin-top:5px;padding-top:4px;border-top:1px dashed var(--hair);
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  font-size:8.5px;letter-spacing:.04em;color:#9C9A8A;text-align:center;
+}
+.p-mark b{font-weight:600;color:#7E7D6E}
+
+/* ── compact (Pro): 3 across, 6 to a page ─────────────── */
+.paper.is-compact .p-grid{grid-template-columns:1fr 1fr 1fr;gap:24px 18px;align-content:space-evenly}
+.paper.is-compact .p-card{min-height:0}
+.paper.is-compact .p-name{font-size:25px}
+.paper.is-compact .p-title{font-size:11.5px;-webkit-line-clamp:2}
+.paper.is-compact .p-note{font-size:9px;line-height:1.45;-webkit-line-clamp:2;margin-top:5px}
+.paper.is-compact .p-sub{font-size:8px}
+.paper.is-compact .p-prices b{font-size:13.5px}
+.paper.is-compact .p-prices b.unit{font-size:10px}
+.paper.is-compact .p-prices .k{font-size:7px;letter-spacing:.1em}
+.paper.is-compact .p-body{padding-top:7px}

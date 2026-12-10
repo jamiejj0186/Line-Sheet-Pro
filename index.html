@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LineSheetPro — Wholesale Line Sheets in 60 Seconds</title>
+<meta name="description" content="Create buyer-ready wholesale line sheets in 60 seconds. Upload your products, set wholesale terms, and export a clean, Faire-grade US Letter PDF. No Canva, no InDesign.">
+<meta name="theme-color" content="#6E7A5F">
+<meta property="og:title" content="LineSheetPro — Wholesale Line Sheets in 60 Seconds">
+<meta property="og:description" content="Upload your products, set wholesale terms, and export a clean, Faire-grade PDF. Free plan, no credit card.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getlinesheetpro.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236E7A5F'/%3E%3Cg stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M9 10h14M9 16h14M9 22h8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/sheet.css">
+<style>
+:root{
+  --bg:#F6F2E6;
+  --bg-2:#EFE9D8;
+  --surface:#FFFCF5;
+  --ink:#23241C;
+  --ink-2:#4A4B40;
+  --muted:#77746A;
+  --line:#E1DAC6;
+  --line-2:#EDE6D5;
+  --accent:#6E7A5F;
+  --accent-dark:#57614B;
+  --accent-soft:#EEF0E7;
+  --gold:#8A7440;
+  --serif:Georgia,"Times New Roman",Times,serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:18px;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+
+/* ── nav ─────────────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,#F6F2E6 88%,transparent);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);border-bottom:1px solid var(--line-2)}
+.nav-in{display:flex;align-items:center;gap:12px;padding:13px 22px;max-width:var(--wrap);margin:0 auto}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;letter-spacing:-.01em;font-size:16px}
+.logo .mk{width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.logo .mk svg{width:17px;height:17px}
+.nav-links{display:flex;gap:22px;margin-left:22px;font-size:13.5px;color:var(--ink-2)}
+.nav-links a{text-decoration:none}
+.nav-links a:hover{color:var(--accent-dark)}
+.nav-cta{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ink);color:#FFFCF5;padding:13px 22px;font-size:14.5px;box-shadow:0 10px 24px -14px rgba(35,36,28,.8)}
+.btn-primary:hover{background:#000}
+.btn-ghost{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:12px 18px;font-size:13.5px}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-accent{background:var(--accent);color:#fff;padding:13px 22px;font-size:14.5px;box-shadow:0 10px 26px -14px rgba(88,97,75,.9)}
+.btn-accent:hover{background:var(--accent-dark)}
+.btn-sm{padding:9px 16px;font-size:13px}
+
+/* ── hero ────────────────────────────────────────────── */
+.hero{padding:64px 0 28px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:70%;background:radial-gradient(60% 60% at 50% 0%,#FFFCF5 0%,rgba(255,252,245,0) 70%);pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.5vw,54px);line-height:1.06;letter-spacing:-.015em;margin:14px 0 0}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{margin-top:18px;font-size:16.5px;line-height:1.6;color:var(--ink-2);max-width:46ch}
+.hero .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero .fine{margin-top:16px;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.hero .fine span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:4px;height:4px;border-radius:50%;background:var(--line);display:inline-block}
+.check{color:var(--accent);font-weight:700}
+
+.hero-art{position:relative}
+.hero-art .sheet-frame{
+  position:relative;padding:14px;border-radius:22px;background:linear-gradient(160deg,#EDE7D5,#DCD4BE);
+  box-shadow:0 30px 60px -30px rgba(52,48,30,.55), 0 2px 0 rgba(255,255,255,.5) inset;
+}
+.hero-art .badge{
+  position:absolute;right:-6px;top:-6px;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:700;color:var(--ink);
+  box-shadow:0 8px 20px -12px rgba(0,0,0,.4);z-index:2;transform:rotate(2deg);
+}
+.hero-art .badge span{color:var(--accent)}
+
+/* ── page scaling (identical to the builder's preview) ─ */
+.page-slot{position:relative;width:100%;height:calc(1056px * var(--s,.7))}
+.page-wrap{position:absolute;top:0;left:50%;width:816px;height:1056px;transform-origin:top left;transform:scale(var(--s,.7));margin-left:calc(-408px * var(--s,.7));box-shadow:0 0 0 1px rgba(80,70,45,.14);background:#FCFAF4}
+
+/* ── value props ─────────────────────────────────────── */
+.section{padding:56px 0}
+.section-head{max-width:620px;margin-bottom:34px}
+.section-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.01em;margin-top:10px}
+.section-head p{margin-top:12px;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px}
+.card .ico{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-dark);display:grid;place-items:center;margin-bottom:16px}
+.card .ico svg{width:21px;height:21px}
+.card h3{font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.card p{margin-top:8px;font-size:13.8px;line-height:1.62;color:var(--ink-2)}
+.card .meta{margin-top:14px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+
+/* ── sample ──────────────────────────────────────────── */
+.sample{background:var(--bg-2);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.sample-in{display:grid;grid-template-columns:300px minmax(0,1fr);gap:46px;align-items:start;padding:56px 0}
+.sample-copy{position:sticky;top:90px}
+.sample-copy h2{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.12;letter-spacing:-.01em;margin-top:10px}
+.sample-copy p{margin-top:14px;font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.sample-copy ul{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.sample-copy li{display:flex;gap:9px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.sample-copy li svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--accent)}
+.sample-frame{background:linear-gradient(160deg,#E7E0CC,#D8D0B8);border-radius:22px;padding:16px;box-shadow:0 30px 60px -34px rgba(52,48,30,.5)}
+.sample-cap{margin-top:12px;text-align:center;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+
+/* ── pricing ─────────────────────────────────────────── */
+.pricing{padding:64px 0}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:840px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px 26px;display:flex;flex-direction:column}
+.plan.pro{border-color:var(--accent);background:linear-gradient(180deg,#FFFDF7,#F8F5EA);box-shadow:0 24px 50px -34px rgba(88,97,75,.6);position:relative}
+.plan .tag{position:absolute;top:-11px;left:26px;background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.plan h3{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.plan .price{display:flex;align-items:baseline;gap:6px;margin-top:10px}
+.plan .price b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;letter-spacing:-.02em}
+.plan .price span{font-size:13.5px;color:var(--muted)}
+.plan .lead{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.55;min-height:42px}
+.plan ul{margin:20px 0 24px;display:flex;flex-direction:column;gap:11px}
+.plan li{display:flex;gap:9px;font-size:13.6px;line-height:1.5;color:var(--ink)}
+.plan li svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--accent)}
+.plan li.off{color:var(--muted)}
+.plan li.off svg{color:#C2BCA9}
+.plan .btn{margin-top:auto;width:100%}
+.plan-note{margin-top:16px;font-size:12px;color:var(--muted)}
+
+/* ── faq ─────────────────────────────────────────────── */
+.faq{background:var(--bg-2);border-top:1px solid var(--line-2)}
+.faq-list{max-width:820px}
+details.q{border-bottom:1px solid var(--line);padding:18px 0}
+details.q summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:14px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";margin-left:auto;font-size:20px;line-height:1;color:var(--muted);font-weight:400}
+details.q[open] summary::after{content:"–"}
+details.q .a{margin-top:10px;font-size:14.2px;line-height:1.7;color:var(--ink-2);max-width:66ch}
+
+/* ── final cta + footer ──────────────────────────────── */
+.final{padding:70px 0 60px;text-align:center}
+.final h2{font-family:var(--serif);font-weight:400;font-size:clamp(27px,3.4vw,40px);line-height:1.12;letter-spacing:-.015em}
+.final p{margin:14px auto 0;max-width:52ch;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.final .cta{margin-top:26px}
+.foot{border-top:1px solid var(--line);background:var(--bg)}
+.foot-in{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:24px 0;font-size:12.5px;color:var(--muted)}
+.foot-in .logo{font-size:14px}
+.foot-in .logo .mk{width:26px;height:26px;border-radius:8px}
+.foot-in .logo .mk svg{width:15px;height:15px}
+.foot-links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.foot-links a{text-decoration:none}
+.foot-links a:hover{color:var(--accent-dark)}
+.toast{position:fixed;left:50%;transform:translate(-50%,140%);bottom:22px;background:var(--ink);color:#FFFCF5;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 10px 30px -8px rgba(0,0,0,.45);z-index:90;transition:transform .28s cubic-bezier(.2,.8,.3,1),opacity .2s;opacity:0;pointer-events:none;max-width:calc(100vw - 36px);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media (max-width:900px){
+  .hero-in{grid-template-columns:1fr;gap:34px}
+  .hero{padding:44px 0 10px}
+  .hero .sub{max-width:none}
+  .cards{grid-template-columns:1fr}
+  .sample-in{grid-template-columns:1fr;gap:26px;padding:44px 0}
+  .sample-copy{position:static}
+  .plans{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .nav-in{padding:11px 16px}
+  .hero .cta .btn{width:100%}
+  .hero .fine{font-size:12px;gap:10px}
+  .plan{padding:24px 20px}
+  .foot-links{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html">
+      <span class="mk" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 7h12M6 12h12M6 17h7"/></svg>
+      </span>
+      LineSheetPro
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#why">Why sellers use it</a>
+      <a href="#sample">Sample sheet</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="app.html">Open the builder</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ── hero ─────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow">Wholesale, minus the paperwork</p>
+        <h1>Create Buyer-Ready Wholesale Line Sheets in <em>60 Seconds</em></h1>
+        <p class="sub">No Canva. No InDesign. Upload your products, set wholesale terms, and export a clean Faire-grade PDF that shop buyers can actually order from.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="app.html">Start Free — Build Your Line Sheet</a>
+          <a class="btn btn-ghost" href="#sample">See a sample sheet</a>
+        </div>
+        <p class="fine">
+          <span><b class="check">✓</b> Free plan, no card</span>
+          <span class="dot"></span>
+          <span>Photos stay in your browser</span>
+          <span class="dot"></span>
+          <span>Works on your phone</span>
+        </p>
+      </div>
+
+      <div class="hero-art">
+        <div class="sheet-frame">
+          <div class="badge">US Letter · <span>1 page</span></div>
+          <div class="page-slot" data-paper="hero"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── why ──────────────────────────────────────────── -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why sellers love it</p>
+        <h2>A line sheet that looks like you paid a designer.</h2>
+        <p>Most boutiques decide in ten seconds whether a brand looks ready for their shelf. This is the ten seconds you can win without hiring anyone.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5 9-12h-6.5L13 2Z"/></svg>
+          </div>
+          <h3>1-Minute Builder</h3>
+          <p>Drop in a photo, a SKU and two prices. Numbering, the terms strip, the price table and the page breaks are already handled — nothing to drag, align or fight.</p>
+          <p class="meta">No template wrestling</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h4M8 12h8M8 16h5"/></svg>
+          </div>
+          <h3>Auto margin &amp; case-pack math</h3>
+          <p>Retail margin, buyer profit per unit and the total cost of a case calculate as you type. Your buyer's PO arrives right the first time.</p>
+          <p class="meta">No more back-and-forth</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+          </div>
+          <h3>Print-perfect US Letter PDF</h3>
+          <p>Four products per page with 4:3 photos and true 12&nbsp;mm margins — six per page in compact mode. It prints the same on every printer, with no clipped rows and no mystery page two.</p>
+          <p class="meta">8.5 × 11 in, every time</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── sample ───────────────────────────────────────── -->
+  <section class="sample" id="sample">
+    <div class="wrap sample-in">
+      <div class="sample-copy">
+        <p class="eyebrow">Live sample preview</p>
+        <h2>This is what your buyers receive.</h2>
+        <p>A real sheet, rendered by the same builder you'll use — Oluni Home's catalog, four products, one Letter page.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Brand lockup and tagline up top</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Minimums, lead time and payment terms</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Wholesale, MSRP and case pack per item</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Print-ready in one page — no editing down</li>
+        </ul>
+        <p style="margin-top:22px"><a class="btn btn-ghost btn-sm" href="app.html">Open the builder →</a></p>
+      </div>
+      <div>
+        <div class="sample-frame">
+          <div class="page-slot" data-paper="sample"></div>
+        </div>
+        <p class="sample-cap">Sample sheet · 4 products · US Letter, 1 page</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── pricing ──────────────────────────────────────── -->
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Pricing</p>
+        <h2>Start free. Upgrade when a shop says yes.</h2>
+        <p>One flat price, no per-seat maths. Most brands only need Pro once they're sending sheets every week.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>Free</h3>
+          <div class="price"><b>$0</b><span>/ month</span></div>
+          <p class="lead">Everything you need to send a first sheet to a local shop.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Up to 3 products</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Standard PDF export</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Small “Made with LineSheetPro” footer</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Saves in your own browser</li>
+            <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Your logo &amp; accent colour</li>
+          </ul>
+          <a class="btn btn-ghost" href="app.html">Start free</a>
+        </article>
+
+        <article class="plan pro">
+          <span class="tag">Most popular</span>
+          <h3>Pro</h3>
+          <div class="price"><b>$9</b><span>/ month</span></div>
+          <p class="lead">For brands selling to shops every week — your branding, your pages, no footer.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Unlimited products</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Watermark removed</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Custom brand accent &amp; logo</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>1-page compact print mode (6 per page)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Priority updates</li>
+          </ul>
+          <a class="btn btn-accent" id="proLink" href="#pricing">Upgrade to Pro</a>
+        </article>
+      </div>
+      <p class="plan-note">Cancel anytime · Secure checkout by Stripe · Prices in USD</p>
+    </div>
+  </section>
+
+  <!-- ── faq ──────────────────────────────────────────── -->
+  <section class="section faq" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>Before you send it to a buyer.</h2>
+      </div>
+      <div class="faq-list">
+        <details class="q">
+          <summary>Do I need Canva or InDesign?</summary>
+          <div class="a">No. You upload product photos, type the numbers, and LineSheetPro lays out the page — brand header, terms strip, numbered products, price table and footer. There's no template to break and nothing to align by hand.</div>
+        </details>
+        <details class="q">
+          <summary>Will a boutique buyer accept this format?</summary>
+          <div class="a">It follows what independent shops and marketplaces like Faire expect to see: who you are, how to reach you, minimums, lead time, payment terms, and per product a photo, SKU, case pack, wholesale price and MSRP. It's a single Letter-size PDF they can print or forward.</div>
+        </details>
+        <details class="q">
+          <summary>Where do my photos and prices go?</summary>
+          <div class="a">They stay in your own browser — saved locally on the device you're using, never uploaded to a server. That's also why you can build a sheet on your phone on the shop floor and print it at home. Use <b>Export JSON</b> in the builder if you want a backup file, or to move a sheet to another device.</div>
+        </details>
+        <details class="q">
+          <summary>What do I get with Pro that Free doesn't have?</summary>
+          <div class="a">Unlimited products instead of 3, no “Made with LineSheetPro” footer on your PDF, your own logo and accent colour, and compact print mode that fits six products on a page. Pro is $9 a month and you can cancel anytime.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── final cta ────────────────────────────────────── -->
+  <section class="final">
+    <div class="wrap">
+      <h2>Your next wholesale account starts with one page.</h2>
+      <p>Build the sheet, export the PDF, send it to the shop down the street. The whole thing takes about a minute.</p>
+      <p class="cta"><a class="btn btn-primary" href="app.html">Start Free — Build Your Line Sheet</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="index.html">
+      <span class="mk" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 7h12M6 12h12M6 17h7"/></svg>
+      </span>
+      LineSheetPro
+    </a>
+    <span>Wholesale line sheets for independent brands · © <span id="yr">2026</span> LineSheetPro</span>
+    <span class="foot-links">
+      <a href="app.html">Builder</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://getlinesheetpro.com">getlinesheetpro.com</a>
+    </span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/photos.js"></script>
+<script src="assets/sample.js"></script>
+<script src="assets/sheet.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ── Stripe ──────────────────────────────────────────────────────────────
+     Paste your Stripe Payment Link for the $9/mo Pro plan here. Create it in
+     Stripe → Payment links → New, then copy the https://buy.stripe.com/… URL.
+     The same constant lives at the top of app.html.                        */
+  var STRIPE_PRO_LINK = "https://buy.stripe.com/8x2dR94Xydq3bk96bxdIA00"; /* e.g. "https://buy.stripe.com/xxxxxxxx" */
+
+  var debounce = function (fn, ms) { var t; return function () { var a = arguments, c = this; clearTimeout(t); t = setTimeout(function () { fn.apply(c, a); }, ms); }; };
+
+  function esc(s) { return LSP.esc(s); }
+
+  /* Render the live sample sheet from the shared sample data. */
+  function paintSample() {
+    var html = LSP.renderPage({
+      brand: LSP_SAMPLE.brand,
+      terms: LSP_SAMPLE.terms,
+      fob: LSP_SAMPLE.fob,
+      products: LSP_SAMPLE.products.slice(0, LSP.perPage(false)),
+      watermark: false,
+      dateLabel: LSP.dateLabel(new Date())
+    });
+    document.querySelectorAll("[data-paper]").forEach(function (slot) {
+      slot.innerHTML = '<div class="page-wrap">' + html + '</div>';
+    });
+  }
+
+  function fit() {
+    document.querySelectorAll("[data-paper]").forEach(function (slot) {
+      var s = Math.min(1, slot.clientWidth / 816);
+      slot.style.setProperty("--s", s);
+    });
+  }
+
+  /* Toast for things that aren't wired up yet. */
+  var toastTimer;
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3200);
+  }
+
+  document.getElementById("proLink").addEventListener("click", function (e) {
+    if (!STRIPE_PRO_LINK) {
+      e.preventDefault();
+      toast("Pro checkout isn't live yet — build a free sheet meanwhile.");
+    }
+  });
+
+  if (STRIPE_PRO_LINK) {
+    document.getElementById("proLink").href = STRIPE_PRO_LINK;
+    document.getElementById("proLink").rel = "noopener";
+  }
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  paintSample();
+  fit();
+  window.addEventListener("resize", debounce(fit, 120));
+})();
+</script>
+</body>
+</html>
